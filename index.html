@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment of Methodological Culture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 28px;
+            text-align: center;
+        }
+        .intro {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .question-text {
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 500;
+            font-size: 16px;
+        }
+        .scale {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .scale input[type="radio"] {
+            display: none;
+        }
+        .scale label {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: #666;
+        }
+        .scale input[type="radio"]:checked + label {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: scale(1.1);
+        }
+        .scale label:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .result {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        .result.show {
+            display: block;
+        }
+        .result h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+        .result .score {
+            font-size: 48px;
+            font-weight: bold;
+            color: #764ba2;
+            margin: 20px 0;
+        }
+        .result .level-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .result .level-desc {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            text-align: left;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+        .reset-btn {
+            background: #6c757d;
+            margin-top: 20px;
+        }
+        .questions-container {
+            display: block;
+        }
+        .questions-container.hide {
+            display: none;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 22px;
+            }
+            .scale label {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Assessment of University Teacher's Methodological Culture</h1>
+        <div class="intro">
+            <p>The peculiarity of the proposed test is that it allows, on the basis of self-assessment of knowledge, skills and personal qualities, to reflect and determine the current level of the methodological culture of the teacher.</p>
+            <p>When answering the test questions, it is necessary to assess the severity of the qualities corresponding to you on a 10-point scale.</p>
+        </div>
+
+        <div class="questions-container" id="questionsContainer">
+            <div class="question">
+                <div class="question-text">1. To what extent do you feel the need for training or upbringing, or something to explore, reform?</div>
+                <div class="scale">
+                    <input type="radio" name="q1" id="q1-1" value="1"><label for="q1-1">1</label>
+                    <input type="radio" name="q1" id="q1-2" value="2"><label for="q1-2">2</label>
+                    <input type="radio" name="q1" id="q1-3" value="3"><label for="q1-3">3</label>
+                    <input type="radio" name="q1" id="q1-4" value="4"><label for="q1-4">4</label>
+                    <input type="radio" name="q1" id="q1-5" value="5"><label for="q1-5">5</label>
+                    <input type="radio" name="q1" id="q1-6" value="6"><label for="q1-6">6</label>
+                    <input type="radio" name="q1" id="q1-7" value="7"><label for="q1-7">7</label>
+                    <input type="radio" name="q1" id="q1-8" value="8"><label for="q1-8">8</label>
+                    <input type="radio" name="q1" id="q1-9" value="9"><label for="q1-9">9</label>
+                    <input type="radio" name="q1" id="q1-10" value="10"><label for="q1-10">10</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">2. If you have some brilliant pedagogical idea, to what extent are you able to preliminarily, theoretically substantiated it, experimentally check?</div>
+                <div class="scale">
+                    <input type="radio" name="q2" id="q2-1" value="1"><label for="q2-1">1</label>
+                    <input type="radio" name="q2" id="q2-2" value="2"><label for="q2-2">2</label>
+                    <input type="radio" name="q2" id="q2-3" value="3"><label for="q2-3">3</label>
+                    <input type="radio" name="q2" id="q2-4" value="4"><label for="q2-4">4</label>
+                    <input type="radio" name="q2" id="q2-5" value="5"><label for="q2-5">5</label>
+                    <input type="radio" name="q2" id="q2-6" value="6"><label for="q2-6">6</label>
+                    <input type="radio" name="q2" id="q2-7" value="7"><label for="q2-7">7</label>
+                    <input type="radio" name="q2" id="q2-8" value="8"><label for="q2-8">8</label>
+                    <input type="radio" name="q2" id="q2-9" value="9"><label for="q2-9">9</label>
+                    <input type="radio" name="q2" id="q2-10" value="10"><label for="q2-10">10</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">3. To what extent are you able to clearly formulate the essence of the problem under study, the goal, object, subject, working hypothesis, research tasks, plan the experiment?</div>
+                <div class="scale">
+                    <input type="radio" name="q3" id="q3-1" value="1"><label for="q3-1">1</label>
+                    <input type="radio" name="q3" id="q3-2" value="2"><label for="q3-2">2</label>
+                    <input type="radio" name="q3" id="q3-3" value="3"><label for="q3-3">3</label>
+                    <input type="radio" name="q3" id="q3-4" value="4"><label for="q3-4">4</label>
+                    <input type="radio" name="q3" id="q3-5" value="5"><label for="q3-5">5</label>
+                    <input type="radio" name="q3" id="q3-6" value="6"><label for="q3-6">6</label>
+                    <input type="radio" name="q3" id="q3-7" value="7"><label for="q3-7">7</label>
+                    <input type="radio" name="q3" id="q3-8" value="8"><label for="q3-8">8</label>
+                    <input type="radio" name="q3" id="q3-9" value="9"><label for="q3-9">9</label>
+                    <input type="radio" name="q3" id="q3-10" value="10"><label for="q3-10">10</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">4. To what extent do you own such methods of pedagogical research as modelling of pedagogical processes, questionnaires, testing?</div>
+                <div class="scale">
+                    <input type="radio" name="q4" id="q4-1" value="1"><label for="q4-1">1</label>
+                    <input type="radio" name="q4" id="q4-2" value="2"><label for="q4-2">2</label>
+                    <input type="radio" name="q4" id="q4-3" value="3"><label for="q4-3">3</label>
+                    <input type="radio" name="q4" id="q4-4" value="4"><label for="q4-4">4</label>
+                    <input type="radio" name="q4" id="q4-5" value="5"><label for="q4-5">5</label>
+                    <input type="radio" name="q4" id="q4-6" value="6"><label for="q4-6">6</label>
+                    <input type="radio" name="q4" id="q4-7" value="7"><label for="q4-7">7</label>
+                    <input type="radio" name="q4" id="q4-8" value="8"><label for="q4-8">8</label>
+                    <input type="radio" name="q4" id="q4-9" value="9"><label for="q4-9">9</label>
+                    <input type="radio" name="q4" id="q4-10" value="10"><label for="q4-10">10</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">5. How do you evaluate your ability to develop your own questionnaire, test?</div>
+                <div class="scale">
+                    <input type="radio" name="q5" id="q5-1" value="1"><label for="q5-1">1</label>
+                    <input type="radio" name="q5" id="q5-2" value="2"><label for="q5-2">2</label>
+                    <input type="radio" name="q5" id="q5-3" value="3"><label for="q5-3">3</label>
+                    <input type="radio" name="q5" id="q5-4" value="4"><label for="q5-4">4</label>
+                    <input type="radio" name="q5" id="q5-5" value="5"><label for="q5-5">5</label>
+                    <input type="radio" name="q5" id="q5-6" value="6"><label for="q5-6">6</label>
+                    <input type="radio" name="q5" id="q5-7" value="7"><label for="q5-7">7</label>
+                    <input type="radio" name="q5" id="q5-8" value="8"><label for="q5-8">8</label>
+                    <input type="radio" name="q5" id="q5-9" value="9"><label for="q5-9">9</label>
+                    <input type="radio" name="q5" id="q5-10" value="10"><label for="q5-10">10</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">6. To what extent in the process and processing of the results of the pedagogical experiment are you able to use the methods of mathematical statistics, computer technology?</div>
+                <div class="scale">
+                    <input type="radio" name="q6" id="q6-1" value="1"><label for="q6-1">1</label>
+                    <input type="radio" name="q6" id="q6-2" value="2"><label for="q6-2">2</label>
+                    <input type="radio" name="q6" id="q6-3" value="3"><label for="q6-3">3</label>
+                    <input type="radio" name="q6" id="q6-4" value="4"><label for="q6-4">4</label>
+                    <input type="radio" name="q6" id="q6-5" value="5"><label for="q6-5">5</label>
+                    <input type="radio" name="q6" id="q6-6" value="6"><label for="q6-6">6</label>
+                    <input type="radio" name="q6" id="q6-7" value="7"><label for="q6-7">7</label>
+                    <input type="radio" name="q6" id="q6-8" value="8"><label for="q6-8">8</label>
+                    <input type="radio" name="q6" id="q6-9" value="9"><label for="q6-9">9</label>
+                    <input type="radio" name="q6" id="q6-10" value="10"><label for="q6-10">10</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">7. Have you previously participated in the organisation of any pedagogical experiment and what was your activity, responsibility, degree of participation?</div>
+                <div class="scale">
+                    <input type="radio" name="q7" id="q7-1" value="1"><label for="q7-1">1</label>
+                    <input type="radio" name="q7" id="q7-2" value="2"><label for="q7-2">2</label>
+                    <input type="radio" name="q7" id="q7-3" value="3"><label for="q7-3">3</label>
+                    <input type="radio" name="q7" id="q7-4" value="4"><label for="q7-4">4</label>
+                    <input type="radio" name="q7" id="q7-5" value="5"><label for="q7-5">5</label>
+                    <input type="radio" name="q7" id="q7-6" value="6"><label for="q7-6">6</label>
+                    <input type="radio" name="q7" id="q7-7" value="7"><label for="q7-7">7</label>
+                    <input type="radio" name="q7" id="q7-8" value="8"><label for="q7-8">8</label>
+                    <input type="radio" name="q7" id="q7-9" value="9"><label for="q7-9">9</label>
+                    <input type="radio" name="q7" id="q7-10" value="10"><label for="q7-10">10</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">8. Are you able to name the basic methodological principles of pedagogical research, and most importantly, to what extent are you able to apply them?</div>
+                <div class="scale">
+                    <input type="radio" name="q8" id="q8-1" value="1"><label for="q8-1">1</label>
+                    <input type="radio" name="q8" id="q8-2" value="2"><label for="q8-2">2</label>
+                    <input type="radio" name="q8" id="q8-3" value="3"><label for="q8-3">3</label>
+                    <input type="radio" name="q8" id="q8-4" value="4"><label for="q8-4">4</label>
+                    <input type="radio" name="q8" id="q8-5" value="5"><label for="q8-5">5</label>
+                    <input type="radio" name="q8" id="q8-6" value="6"><label for="q8-6">6</label>
+                    <input type="radio" name="q8" id="q8-7" value="7"><label for="q8-7">7</label>
+                    <input type="radio" name="q8" id="q8-8" value="8"><label for="q8-8">8</label>
+                    <input type="radio" name="q8" id="q8-9" value="9"><label for="q8-9">9</label>
+                    <input type="radio" name="q8" id="q8-10" value="10"><label for="q8-10">10</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">9. Are you able and to what extent, summarising the results of the pedagogical experiment, to write an article, to speak at a scientific conference?</div>
+                <div class="scale">
+                    <input type="radio" name="q9" id="q9-1" value="1"><label for="q9-1">1</label>
+                    <input type="radio" name="q9" id="q9-2" value="2"><label for="q9-2">2</label>
+                    <input type="radio" name="q9" id="q9-3" value="3"><label for="q9-3">3</label>
+                    <input type="radio" name="q9" id="q9-4" value="4"><label for="q9-4">4</label>
+                    <input type="radio" name="q9" id="q9-5" value="5"><label for="q9-5">5</label>
+                    <input type="radio" name="q9" id="q9-6" value="6"><label for="q9-6">6</label>
+                    <input type="radio" name="q9" id="q9-7" value="7"><label for="q9-7">7</label>
+                    <input type="radio" name="q9" id="q9-8" value="8"><label for="q9-8">8</label>
+                    <input type="radio" name="q9" id="q9-9" value="9"><label for="q9-9">9</label>
+                    <input type="radio" name="q9" id="q9-10" value="10"><label for="q9-10">10</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">10. How highly do you assess your skills and abilities to conduct scientific discussions, to defend your point of view on any basic methodological issue, scientific and pedagogical practice?</div>
+                <div class="scale">
+                    <input type="radio" name="q10" id="q10-1" value="1"><label for="q10-1">1</label>
+                    <input type="radio" name="q10" id="q10-2" value="2"><label for="q10-2">2</label>
+                    <input type="radio" name="q10" id="q10-3" value="3"><label for="q10-3">3</label>
+                    <input type="radio" name="q10" id="q10-4" value="4"><label for="q10-4">4</label>
+                    <input type="radio" name="q10" id="q10-5" value="5"><label for="q10-5">5</label>
+                    <input type="radio" name="q10" id="q10-6" value="6"><label for="q10-6">6</label>
+                    <input type="radio" name="q10" id="q10-7" value="7"><label for="q10-7">7</label>
+                    <input type="radio" name="q10" id="q10-8" value="8"><label for="q10-8">8</label>
+                    <input type="radio" name="q10" id="q10-9" value="9"><label for="q10-9">9</label>
+                    <input type="radio" name="q10" id="q10-10" value="10"><label for="q10-10">10</label>
+                </div>
+            </div>
+
+            <button id="submitBtn" onclick="calculateResult()">Calculate Result</button>
+        </div>
+
+        <div class="result" id="result">
+            <h2>Your Results</h2>
+            <div class="score" id="totalScore"></div>
+            <div class="level-title" id="levelTitle"></div>
+            <div class="level-desc" id="levelDesc"></div>
+            <button class="reset-btn" onclick="resetTest()">Take Test Again</button>
+        </div>
+    </div>
+
+    <script>
+        function calculateResult() {
+            let total = 0;
+            let allAnswered = true;
+
+            for (let i = 1; i <= 10; i++) {
+                const answer = document.querySelector(`input[name="q${i}"]:checked`);
+                if (!answer) {
+                    allAnswered = false;
+                    alert(`Please answer question ${i}`);
+                    return;
+                }
+                total += parseInt(answer.value);
+            }
+
+            if (allAnswered) {
+                const levels = [
+                    {
+                        min: 10,
+                        max: 27,
+                        title: "Reproductive Level",
+                        desc: "Reproductive, when the teacher broadcasts to the students the information that he or she owns"
+                    },
+                    {
+                        min: 28,
+                        max: 45,
+                        title: "Adaptive Level",
+                        desc: "Adaptive, when the teacher who has obtained a sufficient amount of information can transfer it to the students"
+                    },
+                    {
+                        min: 46,
+                        max: 63,
+                        title: "Locally Modelling Level",
+                        desc: "Locally modelling, when the teacher possesses strategies for transferring knowledge, skills and abilities in specific sections of the course that allow to determine the pedagogical goal, set tasks, develop an algorithm for their solutions and use pedagogic means of including students in educational and cognitive activities"
+                    },
+                    {
+                        min: 64,
+                        max: 81,
+                        title: "Systematically Modelling Knowledge Level",
+                        desc: "Systematically modelling students' knowledge, when the teacher has the strategies for forming the desired system of knowledge, skills and abilities in the discipline as a whole"
+                    },
+                    {
+                        min: 82,
+                        max: 100,
+                        title: "Systematically Modelling Activities Level",
+                        desc: "Systematically modelling the activities and behavior of students, systematic modelling of students' activity and behaviour, when the teacher knows how to turn his/her discipline into a means of forming the student's personality, his/her needs for self-education, self-training and self-development"
+                    }
+                ];
+
+                const currentLevel = levels.find(level => total >= level.min && total <= level.max);
+
+                document.getElementById('totalScore').textContent = `${total} / 100`;
+                document.getElementById('levelTitle').textContent = currentLevel.title;
+                document.getElementById('levelDesc').textContent = currentLevel.desc;
+
+                document.getElementById('questionsContainer').classList.add('hide');
+                document.getElementById('result').classList.add('show');
+            }
+        }
+
+        function resetTest() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => input.checked = false);
+            document.getElementById('questionsContainer').classList.remove('hide');
+            document.getElementById('result').classList.remove('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
